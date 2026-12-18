@@ -13,7 +13,7 @@ Text marked with `class="todo"` (yellow highlight) is placeholder copy to fill i
 1. Repo **Settings > Pages**: Source "Deploy from a branch", branch `main`, folder `/ (root)`.
 2. Custom domain: `sentinelcommons.com` (the `CNAME` file already says this).
 3. After DNS works, tick **Enforce HTTPS**.
-4. Recommended: verify the domain under your GitHub account **Settings > Pages > Add a domain**, so nobody else can claim it.
+4. Recommended: verify the domain in the **SentinelCommons organization** settings (**Settings > Pages > Add a domain**), so nobody else can claim it.
 
 ## DNS at Porkbun (sentinelcommons.com)
 
@@ -32,7 +32,7 @@ In Porkbun, **Domain Management > sentinelcommons.com > DNS**:
 | AAAA | (blank) | 2606:50c0:8001::153 |
 | AAAA | (blank) | 2606:50c0:8002::153 |
 | AAAA | (blank) | 2606:50c0:8003::153 |
-| CNAME | www | dmd596.github.io |
+| CNAME | www | sentinelcommons.github.io |
 
 Leave any `MX` or email-forwarding records alone, so admin@sentinelcommons.com keeps working.
 
