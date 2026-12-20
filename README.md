@@ -6,7 +6,7 @@ Static site for sentinelcommons.com. Plain HTML and CSS, no build step. Hosted o
 
 Each page is its own `.html` file; shared styles are in `styles.css`. The header and footer are repeated in every page, so change them in all six files. Push to `main` and GitHub Pages redeploys in a minute or two.
 
-Text marked with `class="todo"` (yellow highlight) is placeholder copy to fill in or delete before launch.
+The `.todo` style in `styles.css` (yellow highlight) can mark placeholder text while drafting; none is left on the live pages.
 
 ## Turning on GitHub Pages
 
