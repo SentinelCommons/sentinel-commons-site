@@ -5,37 +5,63 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projects | Sentinel Commons</title>
 <meta name="claude:search" content="Website for Sentinel Commons LLC, which makes free, open-source tools that help public safety practitioners validate facts, weigh assumptions and make informed decisions, starting with ATAK plugins. Pages cover the projects, the organization, the GPL license and contact details. Dark tactical HUD look with a grid background, a flat hexagonal S logo and a glowing wireframe terrain in cyan and amber.">
-<meta name="description" content="HazMat Response and TAK Preplan, free ATAK plugins from Sentinel Commons.">
+<meta name="description" content="Sentinel Commons projects: HazMat Response, TAK Preplan, LE Ops, Sentinel Core, Crime Scene Response and TAK-MDT.">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <meta property="og:image" content="https://sentinelcommons.com/img/og.jpg">
 <meta name="theme-color" content="#081520">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Saira:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
 <header><div class="wrap"><a class="brand" href="index.html"><img src="img/logo.svg" alt="" width="128" height="160">Sentinel Commons</a><nav aria-label="Main"><a href="index.html">Home</a><a href="projects.html" aria-current="page">Projects</a><a href="about.html">About</a><a href="license.html">License</a><a href="contact.html">Contact</a></nav></div></header>
 <main>
-
-<section class="pagehead band"><div class="wrap"><h1>Projects</h1><p>Two ATAK plugins, both free and released under the GNU GPL v3 or later.</p></div></section>
+<section class="pagehead band"><div class="wrap"><h1>Projects</h1><p>Tools for the TAK ecosystem, from field plugins to browser-based planning. None has a public release yet; each shows where it stands.</p></div></section>
 <section class="band" id="hazmat"><div class="wrap">
-<span class="tag">ATAK plugin</span>
+<span class="tag">ATAK plugin &middot; <span class="status">In testing</span></span>
 <h2>HazMat Response</h2>
-<p>HazMat Response puts hazardous materials reference inside ATAK. A responder can look up a material by its UN/NA number or name, read the response guidance, and place initial isolation and protective action distances on the map around the incident.</p>
-<ul class="plain">
-<li>Source code and downloads: coming with the first signed release</li>
-<li>Package name: <code>com.sentinelcommons.hazmat</code></li>
-</ul>
+<p>HazMat Response turns the Emergency Response Guidebook (ERG 2024) into zones on the TAK map. Pick the material by UN/NA number, name or placard, answer the questions the book asks, set the wind, and place the incident at your position, at map center or by tapping the map.</p>
+<div class="grid feat">
+<div class="card"><h3>Guidebook zones on the map</h3><p>Initial isolation, protective action pointing downwind, and tank-in-fire distances, with a marker carrying the details. An exercise mode labels everything EXERCISE.</p></div>
+<div class="card"><h3>Shared with every unit</h3><p>Zones go out as standard TAK map data plus a chat message, so everyone in your groups sees them whether or not they have the plugin. Units that connect late still get them, and phones with the plugin sound an alert once per incident.</p></div>
+<div class="card"><h3>Wind monitoring</h3><p>Pulls the forecast wind and the latest nearby station reading from the National Weather Service. In light wind it shows where the zone could reach if the wind shifts, instead of aiming with false precision. A responder's own observation always wins.</p></div>
+<div class="card"><h3>Downstream tracing</h3><p>Uses USGS data to trace the downhill path from the spill to the nearest stream, then follows the channel downstream, with side channels, stream gauges and where it enters named creeks and rivers.</p></div>
+<div class="card"><h3>Storm drains, vapor and water</h3><p>Follows the agency's storm drain map where it is published, and flags vapor that is heavier than air and how a material behaves in water, using the NIOSH Pocket Guide and NOAA CAMEO Chemicals.</p></div>
+<div class="card"><h3>Operations integration</h3><p>Start an incident straight from a TAK Preplan hazmat point, and send it to an LE Ops plan so the plan keeps a record. Zones expire after four hours, and authorized users can clear them for everyone.</p></div>
+</div>
+<p class="note">Initial response guidance only, not a modeled plume. The printed guidebook and the incident commander remain the authority.</p>
 </div></section>
 <section class="band alt-bg" id="preplan"><div class="wrap">
-<span class="tag">ATAK plugin</span>
+<span class="tag">ATAK and CloudTAK plugin &middot; <span class="status">In testing</span></span>
 <h2>TAK Preplan</h2>
-<p>TAK Preplan brings pre-incident plans onto the ATAK map. Crews can record and view building details such as hydrants, fire department connections, utility shutoffs, access points, hazards and contacts, and share them across a team.</p>
-<ul class="plain">
-<li>Source code and downloads: coming with the first signed release</li>
-<li>Package name: <code>com.sentinelcommons.preplans</code></li>
-</ul>
+<p>TAK Preplan brings pre-incident plans onto the ATAK map. Crews can record and view building details such as hydrants, fire department connections, utility shutoffs, access points, hazards and contacts, and share them across a team. A CloudTAK version brings the same plans to the browser (AGPL v3). On ATAK, a building's hazmat points can start a HazMat Response incident with the material already filled in.</p>
+</div></section>
+<section class="band" id="leops-cloudtak"><div class="wrap">
+<span class="tag">CloudTAK plugin &middot; <span class="status">In testing</span></span>
+<h2>LE Ops</h2>
+<p>LE Ops brings operations planning into CloudTAK, in the browser. Build an operations plan and route it for approval, see who is assigned where, run accountability checks during the operation, and produce event reports and PDFs afterward. Released under the GNU AGPL v3.</p>
+</div></section>
+<section class="band alt-bg" id="leops-atak"><div class="wrap">
+<span class="tag">ATAK plugin &middot; <span class="status">Early development</span></span>
+<h2>LE Ops for ATAK</h2>
+<p>The field companion to LE Ops. People on the operation log steps and times from their phones. A step logged with no signal is saved and sent as soon as the signal returns.</p>
+</div></section>
+<section class="band" id="sentinel-core"><div class="wrap">
+<span class="tag">CloudTAK plugin &middot; <span class="status">In development</span></span>
+<h2>Sentinel Core</h2>
+<p>Sentinel Core is the shared foundation the Sentinel Commons solutions are built on, so plugins such as LE Ops share one common base. In CloudTAK it is installed first.</p>
+</div></section>
+<section class="band alt-bg" id="crime-scene"><div class="wrap">
+<span class="tag">ATAK and CloudTAK plugin &middot; <span class="status">Planned</span></span>
+<h2>Crime Scene Response</h2>
+<p>Crime Scene Response is planned for both ATAK and CloudTAK, to document a scene on the map: photos and evidence markers placed where they were found, a reviewer who accepts each item or sends it back, and an export package with the report, evidence list, original photos and map files for the agency's own evidence system. It does not store scenes itself.</p>
+</div></section>
+<section class="band" id="tak-mdt"><div class="wrap">
+<span class="tag">Windows app &middot; <span class="status">In testing</span></span>
+<h2>TAK-MDT</h2>
+<p>TAK-MDT runs on the in-car laptop and puts the vehicle on the TAK map, so dispatch and other units can see it alongside everyone else. It reports to whichever TAK server the agency chooses.</p>
 </div></section>
 <section class="band"><div class="wrap">
+<p>Source code and downloads for each project will be posted with its first public release.</p>
 <div class="notice"><p><b>Use with judgement.</b> These tools support trained responders and do not replace official guidance, agency procedures or on-scene command decisions. Always confirm critical information against authoritative sources. The software is provided without warranty; see the <a href="license.html">license</a>.</p></div>
 </div></section>
 </main>
